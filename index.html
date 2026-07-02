@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💍</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#000;
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.container{
+text-align:center;
+padding:20px;
+}
+
+h1{
+font-size:2.2rem;
+margin-bottom:40px;
+padding:0 15px;
+}
+
+button{
+width:140px;
+height:65px;
+font-size:28px;
+font-weight:bold;
+border:none;
+border-radius:15px;
+color:white;
+cursor:pointer;
+transition:.25s;
+position:relative;
+}
+
+button:active{
+transform:scale(.95);
+}
+
+#sim{
+background:#18b85b;
+margin-right:15px;
+}
+
+#nao{
+background:#e53935;
+position:absolute;
+}
+
+.botoes{
+position:relative;
+height:80px;
+width:320px;
+margin:auto;
+}
+
+.heart{
+position:fixed;
+font-size:28px;
+animation:cair 4s linear forwards;
+pointer-events:none;
+}
+
+@keyframes cair{
+
+0%{
+transform:translateY(-50px);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="titulo">Você quer ser minha noiva? 💍❤️</h1>
+
+<div class="botoes">
+
+<button id="sim">Sim</button>
+
+<button id="nao">Não</button>
+
+</div>
+
+</div>
+
+<script>
+
+const nao=document.getElementById("nao");
+const sim=document.getElementById("sim");
+const titulo=document.getElementById("titulo");
+
+let cliques=0;
+
+nao.style.left="170px";
+nao.style.top="0px";
+
+function fugir(){
+
+const largura=window.innerWidth-150;
+const altura=window.innerHeight-120;
+
+const x=Math.random()*largura;
+const y=Math.random()*altura;
+
+nao.style.position="fixed";
+nao.style.left=x+"px";
+nao.style.top=y+"px";
+
+cliques++;
+
+if(cliques>=2){
+
+titulo.innerHTML="Vc não me ama mais? 🥺";
+
+setTimeout(()=>{
+titulo.innerHTML="Você quer ser minha noiva? 💍❤️";
+cliques=0;
+},2000);
+
+}
+
+}
+
+nao.addEventListener("touchstart",function(e){
+
+e.preventDefault();
+
+fugir();
+
+});
+
+nao.addEventListener("mouseover",fugir);
+
+sim.onclick=function(){
+
+titulo.innerHTML="Vou te fazer a mulher mais feliz do mundo! ❤️";
+
+document.querySelector(".botoes").style.display="none";
+
+confetti({
+particleCount:300,
+spread:180,
+origin:{y:0.6}
+});
+
+const fim=Date.now()+5000;
+
+(function chuva(){
+
+confetti({
+particleCount:8,
+angle:60,
+spread:70,
+origin:{x:0}
+});
+
+confetti({
+particleCount:8,
+angle:120,
+spread:70,
+origin:{x:1}
+});
+
+if(Date.now()<fim){
+requestAnimationFrame(chuva);
+}
+
+})();
+
+for(let i=0;i<180;i++){
+
+setTimeout(criarCoracao,i*35);
+
+}
+
+};
+
+function criarCoracao(){
+
+const c=document.createElement("div");
+
+c.className="heart";
+
+c.innerHTML="❤️";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.fontSize=(20+Math.random()*25)+"px";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+
+c.remove();
+
+},4000);
+
+}
+
+</script>
+
+</body>
+</html>
